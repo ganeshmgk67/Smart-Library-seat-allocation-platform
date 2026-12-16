@@ -1,0 +1,6 @@
+{
+  "name": "LibraryOS",
+  "description": "Smart Library Seat & Space Allocation Platform — real-time seat maps, conflict-safe reservations, check-in enforcement, waitlist holds, group rooms, and admin analytics.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

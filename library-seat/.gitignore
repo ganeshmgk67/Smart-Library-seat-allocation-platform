@@ -1,0 +1,35 @@
+# Maven & Java
+target/
+*.class
+*.jar
+*.war
+*.log
+
+# Databases (H2 file mode & local SQLite)
+*.db
+*.mv.db
+*.trace.db
+*.sqlite
+*.sqlite3
+data/
+
+# Environment & Secrets
+.env
+.env.local
+.env.*.local
+application-local.properties
+
+# IDE & OS
+.idea/
+*.iml
+.vscode/
+.settings/
+.classpath
+.project
+.DS_Store
+Thumbs.db
+
+# Node (optional preview tooling)
+node_modules/
+dist/
+logs/

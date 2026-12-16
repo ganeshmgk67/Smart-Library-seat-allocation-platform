@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>LibraryOS — Sign in</title>
+    <meta name="description" content="Smart Library Seat & Space Allocation Platform." />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Oswald:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="/css/tokens.css" />
+    <link rel="stylesheet" href="/css/base.css" />
+    <link rel="stylesheet" href="/css/components.css" />
+    <link rel="stylesheet" href="/css/login.css" />
+  </head>
+  <body class="login-page">
+    <div class="login-canvas-grid" aria-hidden="true"></div>
+
+    <div class="login-topbar">
+      <button type="button" id="theme-toggle" class="login-theme-btn" aria-label="Switch to dark mode"></button>
+    </div>
+
+    <main class="login-centered">
+      <div class="login-stack">
+        <!-- Brand Name -->
+        <div class="centered-brand reveal reveal-1">
+          <span class="centered-brand-mark" aria-hidden="true">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/></svg>
+          </span>
+          <span class="centered-brand-name">LibraryOS</span>
+        </div>
+
+        <!-- Login / Register Div -->
+        <div class="auth-card reveal reveal-2">
+          <div class="underline-tabs" id="auth-tabs" data-mode="login" role="tablist" aria-label="Authentication mode">
+            <button type="button" id="tab-login" class="underline-tab" role="tab" aria-selected="true">Sign in</button>
+            <button type="button" id="tab-register" class="underline-tab" role="tab" aria-selected="false">Register</button>
+            <span class="underline-indicator" aria-hidden="true"></span>
+          </div>
+
+          <div id="auth-error" class="alert alert-error hidden" role="alert" aria-live="assertive"></div>
+
+          <form id="auth-form" class="form-stack" novalidate>
+            <div id="field-fullname" class="field hidden">
+              <label class="field-label" for="input-fullname">Full name</label>
+              <input id="input-fullname" class="input" type="text" autocomplete="name" placeholder="Ananya Sharma" />
+            </div>
+
+            <div class="field">
+              <label class="field-label" for="input-email">Campus email</label>
+              <input id="input-email" class="input" type="email" autocomplete="email" placeholder="student@libraryos.edu" required />
+            </div>
+
+            <div class="field">
+              <label class="field-label" for="input-password">Password</label>
+              <input id="input-password" class="input" type="password" autocomplete="current-password" placeholder="Enter your password" required />
+              <span id="password-hint" class="field-hint hidden">Minimum 8 characters, validated on the server.</span>
+            </div>
+
+            <button type="submit" id="auth-submit" class="login-submit-btn">Sign in</button>
+          </form>
+
+          <details class="demo-details">
+            <summary class="demo-summary">
+              <span>Local demo accounts (for evaluation)</span>
+              <span class="mono">+</span>
+            </summary>
+            <div class="demo-list">
+              <div class="demo-row">
+                <span>Admin · <span class="mono">admin@libraryos.edu</span></span>
+                <button type="button" class="demo-fill-btn" data-demo-email="admin@libraryos.edu" data-demo-pass="Admin@1234">Fill</button>
+              </div>
+              <div class="demo-row">
+                <span>Student · <span class="mono">ananya@libraryos.edu</span></span>
+                <button type="button" class="demo-fill-btn" data-demo-email="ananya@libraryos.edu" data-demo-pass="Student@1234">Fill</button>
+              </div>
+              <div class="demo-row">
+                <span>Student · <span class="mono">rohan@libraryos.edu</span></span>
+                <button type="button" class="demo-fill-btn" data-demo-email="rohan@libraryos.edu" data-demo-pass="Student@1234">Fill</button>
+              </div>
+            </div>
+          </details>
+        </div>
+      </div>
+    </main>
+
+    <script type="module" src="/js/auth.js"></script>
+  </body>
+</html>

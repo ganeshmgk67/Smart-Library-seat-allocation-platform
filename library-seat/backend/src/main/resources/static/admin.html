@@ -1,0 +1,182 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>LibraryOS — Admin Console</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Oswald:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="/css/tokens.css" />
+    <link rel="stylesheet" href="/css/base.css" />
+    <link rel="stylesheet" href="/css/layout.css" />
+    <link rel="stylesheet" href="/css/components.css" />
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="topbar-inner">
+        <a href="/admin.html" class="brand-mark">
+          <span class="brand-badge-icon" aria-hidden="true">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/></svg>
+          </span>
+          LibraryOS
+        </a>
+        <nav class="topbar-nav" aria-label="Admin navigation">
+          <a href="#analytics-section" class="is-active">Analytics</a>
+          <a href="#ops-section">Issues & rules</a>
+          <a href="#audit-section">Audit & export</a>
+          <a href="/dashboard.html">Seat map</a>
+        </nav>
+        <div class="topbar-actions">
+          <button type="button" id="theme-toggle" class="btn btn-icon btn-ghost" aria-label="Toggle theme"></button>
+          <span class="caption user-name" id="admin-label"></span>
+          <button type="button" id="logout-btn" class="btn">Sign out</button>
+        </div>
+      </div>
+      <nav class="mobile-nav" aria-label="Mobile admin navigation">
+        <a href="#analytics-section" class="is-active">Analytics</a>
+        <a href="#ops-section">Issues & rules</a>
+        <a href="#audit-section">Audit</a>
+        <a href="/dashboard.html">Seat map</a>
+      </nav>
+    </header>
+
+    <main class="container">
+      <div class="bento-grid">
+        <!-- 1. KPI Icon Cards -->
+        <section id="analytics-section" class="span-12">
+          <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:12px;flex-wrap:wrap;">
+            <h1 class="page-title" style="font-size:22px;">Admin overview</h1>
+            <span class="caption mono clock-pill">ROLE_ADMIN</span>
+          </div>
+          <div class="kpi-card-row">
+            <div class="kpi-card">
+              <span class="kpi-icon-box kpi-icon-emerald" aria-hidden="true">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
+              </span>
+              <div class="kpi-card-meta">
+                <span class="kpi-value" id="adm-occupancy">--%</span>
+                <span class="caption">Occupancy</span>
+              </div>
+            </div>
+            <div class="kpi-card">
+              <span class="kpi-icon-box kpi-icon-indigo" aria-hidden="true">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/></svg>
+              </span>
+              <div class="kpi-card-meta">
+                <span class="kpi-value" id="adm-active">--</span>
+                <span class="caption">Active sessions</span>
+              </div>
+            </div>
+            <div class="kpi-card">
+              <span class="kpi-icon-box kpi-icon-amber" aria-hidden="true">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+              </span>
+              <div class="kpi-card-meta">
+                <span class="kpi-value" id="adm-noshow">--%</span>
+                <span class="caption">No-show rate</span>
+              </div>
+            </div>
+            <div class="kpi-card">
+              <span class="kpi-icon-box kpi-icon-rose" aria-hidden="true">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+              </span>
+              <div class="kpi-card-meta">
+                <span class="kpi-value" id="adm-issues">--</span>
+                <span class="caption">Open seat issues</span>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- 2. SVG Charts -->
+        <section class="module span-8">
+          <div class="module-header">
+            <h2 class="module-title">Occupancy by hour (IST)</h2>
+            <span class="caption mono" id="adm-peak-label">Peak: --:--</span>
+          </div>
+          <div id="chart-hourly"></div>
+        </section>
+
+        <section class="module span-4">
+          <div class="module-header">
+            <h2 class="module-title">Utilization per zone</h2>
+            <span class="caption mono">FL1–FL3</span>
+          </div>
+          <div id="chart-zones"></div>
+        </section>
+
+        <!-- 3. Exam-Season Mode & Announcements -->
+        <section id="ops-section" class="module span-6">
+          <div class="module-header">
+            <h2 class="module-title">Exam-season mode & banners</h2>
+            <span id="exam-badge" class="status-label status-available">NORMAL</span>
+          </div>
+          <p class="caption" style="margin-bottom:12px;">Exam mode enforces a 2h/day cap, 10-minute check-in grace, and displays a global warning banner.</p>
+          <button type="button" id="exam-toggle-btn" class="btn btn-primary" data-enabled="false">Enable exam-season mode</button>
+
+          <hr class="divider" />
+          <form id="announcement-form" class="form-stack">
+            <div class="field">
+              <label class="field-label" for="ann-title">Announcement title</label>
+              <input id="ann-title" class="input" placeholder="Floor 2 maintenance window" required />
+            </div>
+            <div class="field">
+              <label class="field-label" for="ann-body">Message</label>
+              <textarea id="ann-body" class="textarea" placeholder="Zone 2 outlets scheduled for inspection 18:00–19:00 IST." required></textarea>
+            </div>
+            <button type="submit" class="btn">Publish banner</button>
+          </form>
+        </section>
+
+        <!-- 4. Holidays & Maintenance Issues -->
+        <div class="span-6 right-rail">
+          <section class="module">
+            <div class="module-header">
+              <h2 class="module-title">Seat maintenance issues</h2>
+              <span class="caption mono">RESOLVE</span>
+            </div>
+            <div id="issues-list" class="booking-list"></div>
+          </section>
+
+          <section class="module">
+            <div class="module-header">
+              <h2 class="module-title">Holiday dates (IST)</h2>
+              <span class="caption mono">CALENDAR</span>
+            </div>
+            <form id="holiday-form" style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px;">
+              <input id="hol-date" class="input mono" type="date" style="flex:1;min-width:140px;" required />
+              <input id="hol-desc" class="input" placeholder="Holiday description" style="flex:2;min-width:160px;" required />
+              <button type="submit" class="btn">Add</button>
+            </form>
+            <div id="admin-holidays-list" class="booking-list"></div>
+          </section>
+        </div>
+
+        <!-- 5. Student Strikes -->
+        <section class="module span-12">
+          <div class="module-header">
+            <h2 class="module-title">Student strikes & suspensions</h2>
+            <span class="caption mono">30-DAY WINDOW</span>
+          </div>
+          <div id="strikes-list" class="booking-list"></div>
+        </section>
+
+        <!-- 6. Audit Log & Exports -->
+        <section id="audit-section" class="module span-12">
+          <div class="module-header">
+            <h2 class="module-title">Audit log & data export</h2>
+            <div style="display:flex;gap:8px;flex-wrap:wrap;">
+              <button type="button" id="export-res-btn" class="btn">Reservations CSV</button>
+              <button type="button" id="export-audit-btn" class="btn">Audit CSV</button>
+              <button type="button" id="export-backup-btn" class="btn btn-primary">Download backup</button>
+            </div>
+          </div>
+          <div id="audit-list" class="booking-list"></div>
+        </section>
+      </div>
+    </main>
+
+    <script type="module" src="/js/admin.js"></script>
+  </body>
+</html>
