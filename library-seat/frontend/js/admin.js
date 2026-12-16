@@ -18,12 +18,12 @@ import {
 document.addEventListener("DOMContentLoaded", async () => {
   const user = getCurrentUser();
   if (!getToken() || !user) {
-    window.location.href = "/";
+    window.location.href = "./";
     return;
   }
   if (user.role !== "ADMIN") {
     showToast("Administrator access required.", "error");
-    window.location.href = "/dashboard.html";
+    window.location.href = "./dashboard.html";
     return;
   }
 
@@ -33,7 +33,7 @@ document.addEventListener("DOMContentLoaded", async () => {
   document.getElementById("logout-btn").addEventListener("click", async () => {
     try { await apiFetch("/api/auth/logout", { method: "POST" }); } catch {}
     clearSession();
-    window.location.href = "/";
+    window.location.href = "./";
   });
 
   wireControls();
@@ -111,12 +111,12 @@ async function refreshAdmin() {
     if (err?.status === 401) {
       clearSession();
       showToast("Session expired. Please sign in again.", "error");
-      window.location.href = "/";
+      window.location.href = "./";
       return;
     }
     if (err?.status === 403) {
       showToast("Administrator access required.", "error");
-      window.location.href = "/dashboard.html";
+      window.location.href = "./dashboard.html";
       return;
     }
     showToast(err?.message || "Failed to load admin console.", "error");

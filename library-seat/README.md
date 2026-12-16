@@ -41,6 +41,9 @@ cp -r library-seat/frontend/* library-seat/backend/src/main/resources/static/
 npm run dev
 ```
 
+### GitHub Pages
+GitHub Pages publishes the static frontend from `library-seat/frontend/`. It cannot run the Node or Spring Boot backend, so sign-in, reservations, and other API features require a separately hosted backend; the demo accounts work with the local preview server.
+
 ---
 
 ## Demo Logins

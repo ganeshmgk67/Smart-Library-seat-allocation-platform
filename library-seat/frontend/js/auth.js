@@ -18,7 +18,7 @@ document.addEventListener("DOMContentLoaded", () => {
   // If already authenticated, route to the appropriate workspace
   if (getToken() && getCurrentUser()) {
     const user = getCurrentUser();
-    window.location.href = user.role === "ADMIN" ? "/admin.html" : "/dashboard.html";
+    window.location.href = user.role === "ADMIN" ? "./admin.html" : "./dashboard.html";
     return;
   }
 
@@ -105,7 +105,7 @@ function wireForm() {
 
       saveSession(data);
       showToast(`Signed in as ${data.user.fullName}`);
-      window.location.href = data.user.role === "ADMIN" ? "/admin.html" : "/dashboard.html";
+      window.location.href = data.user.role === "ADMIN" ? "./admin.html" : "./dashboard.html";
     } catch (err) {
       showError(err.message || "Unable to sign in. Please try again.");
     } finally {

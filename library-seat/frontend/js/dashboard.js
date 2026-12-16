@@ -33,7 +33,7 @@ let activeBooking = null;
 
 document.addEventListener("DOMContentLoaded", async () => {
   if (!getToken() || !getCurrentUser()) {
-    window.location.href = "/";
+    window.location.href = "./";
     return;
   }
 
@@ -50,7 +50,7 @@ document.addEventListener("DOMContentLoaded", async () => {
   document.getElementById("logout-btn").addEventListener("click", async () => {
     try { await apiFetch("/api/auth/logout", { method: "POST" }); } catch {}
     clearSession();
-    window.location.href = "/";
+    window.location.href = "./";
   });
 
   document.getElementById("smart-suggest-btn").addEventListener("click", async () => {
@@ -335,7 +335,7 @@ async function loadSeats() {
   } catch (err) {
     if (err.status === 401) {
       clearSession();
-      window.location.href = "/";
+      window.location.href = "./";
     }
   }
 }
