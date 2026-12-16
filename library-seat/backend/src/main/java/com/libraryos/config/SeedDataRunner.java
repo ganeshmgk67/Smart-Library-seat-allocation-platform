@@ -5,6 +5,7 @@ import com.libraryos.model.Enums.*;
 import com.libraryos.repository.*;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.boot.CommandLineRunner;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Component;
@@ -35,6 +36,9 @@ public class SeedDataRunner implements CommandLineRunner {
     private final PasswordEncoder passwordEncoder;
     private final Clock clock;
     private final ZoneId zoneId;
+
+    @Value("${libraryos.seed.admin-password:Admin@1234}")
+    private String adminPassword;
 
     public SeedDataRunner(UserRepository userRepository,
                           SeatRepository seatRepository,
@@ -67,7 +71,7 @@ public class SeedDataRunner implements CommandLineRunner {
         }
 
         // 1. Seed Users (demo passwords documented in README)
-        User admin = userRepository.save(new User("admin@libraryos.edu", passwordEncoder.encode("Admin@1234"), "Dr. Kavita Rao", Role.ADMIN));
+        User admin = userRepository.save(new User("admin@libraryos.edu", passwordEncoder.encode(adminPassword), "Dr. Kavita Rao", Role.ADMIN));
         User ananya = userRepository.save(new User("ananya@libraryos.edu", passwordEncoder.encode("Student@1234"), "Ananya Sharma", Role.STUDENT));
         User rohan = userRepository.save(new User("rohan@libraryos.edu", passwordEncoder.encode("Student@1234"), "Rohan Verma", Role.STUDENT));
         userRepository.save(new User("meera@libraryos.edu", passwordEncoder.encode("Student@1234"), "Meera Nair", Role.STUDENT));
