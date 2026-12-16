@@ -42,7 +42,17 @@ npm run dev
 ```
 
 ### GitHub Pages
-GitHub Pages publishes the static frontend from `library-seat/frontend/`. It cannot run the Node or Spring Boot backend, so sign-in, reservations, and other API features require a separately hosted backend; the demo accounts work with the local preview server.
+GitHub Pages publishes the static frontend from `library-seat/frontend/`. It cannot run the Node or Spring Boot backend, so sign-in, registration, reservations, and other API features need a separately hosted backend.
+
+### Deploying the API (Render + Neon)
+The included root `render.yaml` deploys the Spring Boot API to Render's free web service. Neon provides the PostgreSQL database so accounts and reservations persist across backend restarts.
+
+1. Create a PostgreSQL project on [Neon](https://neon.tech/) and copy its connection host, database name, username, and password.
+2. In Neon, use the direct connection details (not the pooled connection). Set `SPRING_DATASOURCE_URL` to `jdbc:postgresql://<host>/<database>?sslmode=require`, and set the matching username and password as `SPRING_DATASOURCE_USERNAME` and `SPRING_DATASOURCE_PASSWORD`.
+3. In [Render](https://render.com/), create a Blueprint from this repository and accept the `render.yaml` configuration. Enter the Neon values and a new strong `LIBRARYOS_SEED_ADMIN_PASSWORD` when prompted, then deploy. The API URL will look like `https://libraryos-api.onrender.com`.
+4. Put the API origin (no trailing slash) in `library-seat/frontend/js/config.js` as `API_BASE_URL`, commit and push that change, then wait for GitHub Pages to redeploy.
+
+The Render free service may take a short time to wake after inactivity. If you run the app locally with Spring Boot, leave `API_BASE_URL` empty so requests use the local server.
 
 ---
 

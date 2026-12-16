@@ -1,7 +1,9 @@
 /**
  * LibraryOS API Client & Theme/Session Helpers (ES Module)
- * Zero dependencies. Communicates with same-origin /api/* endpoints.
+ * Zero dependencies. Uses a configured backend origin or same-origin /api/* endpoints.
  */
+
+import { API_BASE_URL } from "./config.js";
 
 const TOKEN_KEY = "libraryos.token";
 const USER_KEY = "libraryos.user";
@@ -91,7 +93,7 @@ export async function apiFetch(path, options = {}) {
     headers["Authorization"] = `Bearer ${token}`;
   }
 
-  const response = await fetch(path, {
+  const response = await fetch(`${API_BASE_URL}${path}`, {
     ...options,
     headers,
     body: options.body ? JSON.stringify(options.body) : undefined,
@@ -103,6 +105,10 @@ export async function apiFetch(path, options = {}) {
 
   let data = null;
   const contentType = response.headers.get("content-type") || "";
+  if (response.status === 404 && !contentType.includes("application/json")) {
+    throw new Error("The LibraryOS API is not configured for this site. Set API_BASE_URL in js/config.js to the deployed backend URL.");
+  }
+
   if (contentType.includes("application/json")) {
     data = await response.json();
   } else {
